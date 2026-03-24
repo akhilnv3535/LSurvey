@@ -4,19 +4,21 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Learning & Communication Survey – Diebold Nixdorf</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;500;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/static/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=GoogleSans+Display:wght@600;700&family=Lato:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
 <!-- TOP BAR -->
 <div class="topbar">
   <div class="topbar-brand">
-    <div class="brand-dot">
+    <!-- <div class="brand-dot">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
       </svg>
-    </div>
+    </div> -->
+    <img src="logo.png" alt="Logo" class="brand-logo"/>
+
     <span class="brand-name">Diebold Nixdorf</span>
   </div>
   <div class="topbar-right">
@@ -41,7 +43,7 @@
   <!-- LOCALE STRIP -->
   <div class="locale-strip">
     <div class="lc-dot"></div>
-    <span id="localeStrip">Detecting your region…</span>
+    <span id="localeStrip">Detecting your Language</span>
   </div>
 
   <!-- PROGRESS -->
@@ -235,7 +237,7 @@
     <div class="form-group">
       <label class="q-label" id="q20lbl">20. OPTIONAL – Please provide your name (if you put specific answers or have an idea, this helps us follow up).</label>
       <input type="text" class="field" id="q20" placeholder="…"/>
-      <p style="font-size:11px;color:var(--muted2);margin-top:6px;" id="q20note">You can print a copy of your answers after you submit.</p>
+      <!-- <p style="font-size:11px;color:var(--muted2);margin-top:6px;" id="q20note">You can print a copy of your answers after you submit.</p> -->
     </div>
   </div>
 
@@ -293,7 +295,7 @@ const T = {
     langName:"🇺🇸 English",
     detectedChip:"Auto-detected",
     topLangLabel:"Language",
-    localeStrip: (l,tz)=>`Detected region: ${l} · Timezone: ${tz}`,
+    localeStrip: (l,tz)=>`Detected language: ${l} · Timezone: ${tz}`,
     hdrTag:"ANONYMOUS SURVEY",
     hdrTitle:"Learning & Communication Survey",
     hdrDesc:"Your experience matters. We want to understand how you prefer to learn and receive information at work, to make training and communication clearer, more practical, and easier to use in your daily activities at Diebold Nixdorf.",
@@ -340,7 +342,7 @@ const T = {
     langName:"🇩🇪 Deutsch",
     detectedChip:"Automatisch erkannt",
     topLangLabel:"Sprache",
-    localeStrip:(l,tz)=>`Erkannte Region: ${l} · Zeitzone: ${tz}`,
+    localeStrip:(l,tz)=>`Erkannte Sprache: ${l} · Zeitzone: ${tz}`,
     hdrTag:"ANONYME UMFRAGE",
     hdrTitle:"Lern- und Kommunikationsumfrage",
     hdrDesc:"Ihre Erfahrung ist wichtig. Wir möchten verstehen, wie Sie es bevorzugen zu lernen und Informationen bei der Arbeit zu erhalten, um Schulungen und Kommunikation bei Diebold Nixdorf klarer und praktischer zu gestalten.",
@@ -387,7 +389,7 @@ const T = {
     langName:"🇲🇽 Español",
     detectedChip:"Detectado automáticamente",
     topLangLabel:"Idioma",
-    localeStrip:(l,tz)=>`Región detectada: ${l} · Zona horaria: ${tz}`,
+    localeStrip:(l,tz)=>`Idioma detectado: ${l} · Zona horaria: ${tz}`,
     hdrTag:"ENCUESTA ANÓNIMA",
     hdrTitle:"Encuesta de Aprendizaje y Comunicación",
     hdrDesc:"Tu experiencia es importante. Queremos entender cómo prefieres aprender y cómo recibes la información en tu trabajo, para hacer los entrenamientos y la comunicación más claros, prácticos y fáciles de usar en tus actividades diarias en Diebold Nixdorf.",
@@ -434,7 +436,7 @@ const T = {
     langName:"🇧🇷 Português",
     detectedChip:"Detectado automaticamente",
     topLangLabel:"Idioma",
-    localeStrip:(l,tz)=>`Região detectada: ${l} · Fuso horário: ${tz}`,
+    localeStrip:(l,tz)=>`Idioma detectado: ${l} · Fuso horário: ${tz}`,
     hdrTag:"PESQUISA ANÔNIMA",
     hdrTitle:"Pesquisa de Aprendizagem e Comunicação",
     hdrDesc:"Sua experiência é importante. Queremos entender como você prefere aprender e receber informações no trabalho, para tornar os treinamentos e a comunicação mais claros, práticos e fáceis de usar nas suas atividades diárias na Diebold Nixdorf.",
