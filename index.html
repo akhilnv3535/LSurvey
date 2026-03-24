@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Learning & Communication Survey – Diebold Nixdorf</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-dot">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    <span class="brand-name">Diebold Nixdorf</span>
+  </div>
+  <div class="topbar-right">
+    <span class="lang-label-top" id="topLangLabel">Language</span>
+    <select class="lang-select" id="langSelect" onchange="switchLang(this.value)" aria-label="Select language"></select>
+    <span class="detected-chip" id="detectedChip"></span>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div class="page-wrap">
+<div class="survey-card">
+
+  <!-- HEADER -->
+  <div class="survey-header-card">
+    <div class="survey-tag" id="hdrTag">ANONYMOUS SURVEY</div>
+    <h1 class="survey-title" id="hdrTitle">Learning &amp; Communication Survey</h1>
+    <p class="survey-desc" id="hdrDesc">Your experience matters. We want to understand how you prefer to learn and receive information at work, to make training and communication clearer, more practical, and easier to use in your daily activities.</p>
+    <p class="survey-note" id="hdrNote">★ This survey is ANONYMOUS and VOLUNTARY.</p>
+  </div>
+
+  <!-- LOCALE STRIP -->
+  <div class="locale-strip">
+    <div class="lc-dot"></div>
+    <span id="localeStrip">Detecting your region…</span>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <span class="progress-text" id="progressText">0 / 20</span>
+  </div>
+
+  <p class="required-note" id="reqNote">* Required field</p>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 1 – LEARNING PREFERENCES
+  ══════════════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title" id="sec1title">Learning Preferences</div>
+        <div class="section-subtitle" id="sec1sub">Circles = one answer · Squares = multiple answers</div>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="form-group">
+      <label class="q-label" id="q1lbl">1. What learning style do you prefer?<span class="req">*</span></label>
+      <div class="options-list" id="q1"></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="form-group">
+      <label class="q-label" id="q2lbl">2. What type(s) of learning activities work best for you?<span class="req">*</span></label>
+      <div class="options-list" id="q2"></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="form-group">
+      <label class="q-label" id="q3lbl">3. I prefer to learn…<span class="req">*</span></label>
+      <div class="options-list" id="q3"></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="form-group">
+      <label class="q-label" id="q4lbl">4. How often do you use digital resources (apps or websites) to learn?<span class="req">*</span></label>
+      <div class="options-list" id="q4"></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="form-group">
+      <label class="q-label" id="q5lbl">5. Describe what an ideal learning environment would look like for you.</label>
+      <textarea class="field" id="q5" rows="3" placeholder="…"></textarea>
+    </div>
+
+    <!-- Q6 -->
+    <div class="form-group">
+      <label class="q-label" id="q6lbl">6. How do you handle challenging or difficult tasks?<span class="req">*</span></label>
+      <div class="options-list" id="q6"></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="form-group">
+      <label class="q-label" id="q7lbl">7. What type of assessments help you measure what you've learned?<span class="req">*</span></label>
+      <div class="options-list" id="q7"></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="form-group">
+      <label class="q-label" id="q8lbl">8. What obstacles do you face when learning?<span class="req">*</span></label>
+      <div class="options-list" id="q8"></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="form-group">
+      <label class="q-label" id="q9lbl">9. Is there anything else you'd like to share about your learning style?</label>
+      <textarea class="field" id="q9" rows="3" placeholder="…"></textarea>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 2 – TRAINING AVAILABILITY
+  ══════════════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title" id="sec2title">Training Availability</div>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="form-group">
+      <label class="q-label" id="q10lbl">10. Are you willing to take classes, courses, or further training <strong>during</strong> work hours if all the tools are available?<span class="req">*</span></label>
+      <div class="options-list" id="q10"></div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="form-group">
+      <label class="q-label" id="q11lbl">11. Are you willing to take classes or courses <strong>outside</strong> of your normal work hours (breaks, after work) if made available to you?<span class="req">*</span></label>
+      <div class="options-list" id="q11"></div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="form-group">
+      <label class="q-label" id="q12lbl">12. Were you aware that there are already courses and training available at Diebold Nixdorf?<span class="req">*</span></label>
+      <div class="options-list" id="q12"></div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="form-group">
+      <label class="q-label" id="q13lbl">13. Would you be willing to learn other areas/departments outside of your current role?<span class="req">*</span>
+        <span class="q-hint" id="q13hint">Rate from 1 (not willing) to 5 (very willing)</span>
+      </label>
+      <div class="rate-row" id="q13"></div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 3 – AI & COMMUNICATION
+  ══════════════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title" id="sec3title">AI &amp; Communication</div>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="form-group">
+      <label class="q-label" id="q14lbl">14. Do you use AI outside of work today (e.g. Copilot, ChatGPT)?<span class="req">*</span></label>
+      <div class="options-list" id="q14"></div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="form-group">
+      <label class="q-label" id="q15lbl">15. Are you interested in learning about AI at Diebold Nixdorf?<span class="req">*</span></label>
+      <div class="options-list" id="q15"></div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="form-group">
+      <label class="q-label" id="q16lbl">16. Do you have any ideas on how AI could make your job easier today?<span class="req">*</span></label>
+      <textarea class="field" id="q16" rows="3" placeholder="…"></textarea>
+    </div>
+
+    <!-- Q17 -->
+    <div class="form-group">
+      <label class="q-label" id="q17lbl">17. Is there information that we <strong>DO</strong> share currently about Diebold Nixdorf that you'd like us to share more frequently?<span class="req">*</span></label>
+      <div class="options-list" id="q17"></div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 4 – SURVEY FEEDBACK
+  ══════════════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title" id="sec4title">Survey Feedback</div>
+        <div class="section-subtitle" id="sec4sub">Please provide feedback on this survey</div>
+      </div>
+    </div>
+
+    <!-- Q18 -->
+    <div class="form-group">
+      <label class="q-label" id="q18lbl">18. How easy was this survey to complete?<span class="req">*</span></label>
+      <div class="heart-row" id="q18">
+        <button class="heart-btn" onclick="selectStar(1)" data-v="1">★</button>
+        <button class="heart-btn" onclick="selectStar(2)" data-v="2">★</button>
+        <button class="heart-btn" onclick="selectStar(3)" data-v="3">★</button>
+        <button class="heart-btn" onclick="selectStar(4)" data-v="4">★</button>
+        <button class="heart-btn" onclick="selectStar(5)" data-v="5">★</button>
+      </div>
+    </div>
+
+    <!-- Q19 -->
+    <div class="form-group">
+      <label class="q-label" id="q19lbl">19. Was the length of this survey appropriate?<span class="req">*</span></label>
+      <div class="options-list" id="q19"></div>
+    </div>
+
+    <!-- Q20 -->
+    <div class="form-group">
+      <label class="q-label" id="q20lbl">20. OPTIONAL – Please provide your name (if you put specific answers or have an idea, this helps us follow up).</label>
+      <input type="text" class="field" id="q20" placeholder="…"/>
+      <p style="font-size:11px;color:var(--muted2);margin-top:6px;" id="q20note">You can print a copy of your answers after you submit.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="form-footer">
+    <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+      <span id="submitLabel">Submit Survey</span>
+    </button>
+    <p class="form-note" id="formNote">This survey is anonymous. Your data will be sent only to the form owner.</p>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-view" id="successView">
+    <div class="success-icon">✓</div>
+    <div class="success-title" id="successTitle">Thank you!</div>
+    <p class="success-sub" id="successSub">Your response has been recorded. You may close this page.</p>
+    <div class="success-details">
+      <p class="success-detail-item"><span class="detail-label">Response ID:</span> <span id="responseId" class="detail-value">-</span></p>
+      <p class="success-detail-item"><span class="detail-label">Answers Saved:</span> <span id="answersSaved" class="detail-value">-</span></p>
+    </div>
+  </div>
+
+</div><!-- /survey-card -->
+</div><!-- /page-wrap -->
+
+<!-- ERROR MODAL -->
+<div class="modal-overlay" id="errorModal" onclick="if(event.target.id==='errorModal') document.getElementById('errorModal').classList.remove('show')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('errorModal').classList.remove('show')">✕</button>
+    <div class="modal-icon modal-error">❌</div>
+    <div class="modal-title" id="errorTitle">Submission Error</div>
+    <div class="modal-message" id="errorMessage">An error occurred while submitting your response.</div>
+    <button class="modal-btn" onclick="document.getElementById('errorModal').classList.remove('show')">Try Again</button>
+  </div>
+</div>
+
+<!-- VALIDATION MODAL -->
+<div class="modal-overlay" id="validationModal" onclick="if(event.target.id==='validationModal') document.getElementById('validationModal').classList.remove('show')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('validationModal').classList.remove('show')">✕</button>
+    <div class="modal-icon">⚠️</div>
+    <div class="modal-title">Required Fields Missing</div>
+    <div class="modal-message">Please complete all required fields before submitting:</div>
+    <ul class="modal-list" id="missingFieldsList"></ul>
+    <button class="modal-btn" onclick="document.getElementById('validationModal').classList.remove('show')">OK, I'll Fix That</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// TRANSLATIONS
+// ═══════════════════════════════════════════════════════
+const T = {
+  en:{
+    langName:"🇺🇸 English",
+    detectedChip:"Auto-detected",
+    topLangLabel:"Language",
+    localeStrip: (l,tz)=>`Detected region: ${l} · Timezone: ${tz}`,
+    hdrTag:"ANONYMOUS SURVEY",
+    hdrTitle:"Learning & Communication Survey",
+    hdrDesc:"Your experience matters. We want to understand how you prefer to learn and receive information at work, to make training and communication clearer, more practical, and easier to use in your daily activities at Diebold Nixdorf.",
+    hdrNote:"★ This survey is ANONYMOUS and VOLUNTARY.",
+    reqNote:"* Required field",
+    sec1title:"Learning Preferences",
+    sec1sub:"Circles = one answer · Squares = multiple answers",
+    sec2title:"Training Availability",
+    sec3title:"AI & Communication",
+    sec4title:"Survey Feedback",
+    sec4sub:"Please provide feedback on this survey",
+    q13hint:"Rate from 1 (not willing) to 5 (very willing)",
+    q20note:"You can print a copy of your answers after you submit.",
+    submitLabel:"Submit Survey",
+    formNote:"This survey is anonymous. Your data will be sent only to the form owner.",
+    progressText:(n,t)=>`${n} / ${t} answered`,
+    successTitle:"Thank you!",
+    successSub:"Your response has been recorded. You may close this page.",
+    questions:{
+      q1:{label:"1. What learning style do you prefer?",type:"checkbox",opts:["Visual (seeing and reading)","Auditory (listening)","Kinesthetic (doing and practicing)","Reading / Writing"]},
+      q2:{label:"2. What type(s) of learning activities work best for you?",type:"checkbox",opts:["Group discussions or talks","Hands-on activities (learning by doing)","Explanatory sessions (someone explaining the topic)","Online videos","Reading material or manuals","Simulations or interactive exercises","Other"]},
+      q3:{label:"3. I prefer to learn…",type:"radio",opts:["Alone","In a group"]},
+      q4:{label:"4. How often do you use digital resources (apps or websites) to learn?",type:"radio",opts:["Daily","Weekly","Occasionally","Rarely"]},
+      q5:{label:"5. Describe what an ideal learning environment would look like for you.",type:"text"},
+      q6:{label:"6. How do you handle challenging or difficult tasks?",type:"checkbox",opts:["I break them into smaller steps","I ask for help or guidance","I take small breaks to avoid frustration","I look for more information or support materials"]},
+      q7:{label:"7. What type of assessments help you measure what you've learned?",type:"checkbox",opts:["Quizzes","Tests","Projects","Presentations","Essays or written texts"]},
+      q8:{label:"8. What obstacles do you face when learning?",type:"checkbox",opts:["Lack of motivation","Procrastination","Difficulty concentrating","Feeling overwhelmed","Time constraints"]},
+      q9:{label:"9. Is there anything else you'd like to share about your learning style?",type:"text"},
+      q10:{label:"10. Are you willing to take classes, courses, or further training during work hours if all tools are available?",type:"radio",opts:["Yes","No"]},
+      q11:{label:"11. Are you willing to take classes or courses outside of your normal work hours (breaks, after work) if made available?",type:"radio",opts:["Yes","No"]},
+      q12:{label:"12. Were you aware that there are already courses and training available at Diebold Nixdorf?",type:"radio",opts:["Yes","No"]},
+      q13:{label:"13. Would you be willing to learn other areas/departments outside of your current role?",type:"rating"},
+      q14:{label:"14. Do you use AI outside of work today (e.g. Copilot, ChatGPT)?",type:"radio",opts:["Yes","No"]},
+      q15:{label:"15. Are you interested in learning about AI at Diebold Nixdorf?",type:"radio",opts:["Yes","No"]},
+      q16:{label:"16. Do you have any ideas on how AI could make your job easier today?",type:"text"},
+      q17:{label:"17. Is there information that we DO share about Diebold Nixdorf that you'd like us to share more frequently?",type:"radio",opts:["Yes","No"]},
+      q18:{label:"18. How easy was this survey to complete?",type:"hearts"},
+      q19:{label:"19. Was the length of this survey appropriate?",type:"radio",opts:["Yes","No"]},
+      q20:{label:"20. OPTIONAL – Please provide your name.",type:"input"},
+    }
+  },
+
+  de:{
+    langName:"🇩🇪 Deutsch",
+    detectedChip:"Automatisch erkannt",
+    topLangLabel:"Sprache",
+    localeStrip:(l,tz)=>`Erkannte Region: ${l} · Zeitzone: ${tz}`,
+    hdrTag:"ANONYME UMFRAGE",
+    hdrTitle:"Lern- und Kommunikationsumfrage",
+    hdrDesc:"Ihre Erfahrung ist wichtig. Wir möchten verstehen, wie Sie es bevorzugen zu lernen und Informationen bei der Arbeit zu erhalten, um Schulungen und Kommunikation bei Diebold Nixdorf klarer und praktischer zu gestalten.",
+    hdrNote:"★ Diese Umfrage ist ANONYM und FREIWILLIG.",
+    reqNote:"* Pflichtfeld",
+    sec1title:"Lernpräferenzen",
+    sec1sub:"Kreise = eine Antwort · Quadrate = mehrere Antworten",
+    sec2title:"Verfügbarkeit von Schulungen",
+    sec3title:"KI & Kommunikation",
+    sec4title:"Umfrage-Feedback",
+    sec4sub:"Bitte geben Sie uns Feedback zu dieser Umfrage",
+    q13hint:"Bewertung von 1 (nicht bereit) bis 5 (sehr bereit)",
+    q20note:"Sie können eine Kopie Ihrer Antworten nach dem Absenden ausdrucken.",
+    submitLabel:"Umfrage absenden",
+    formNote:"Diese Umfrage ist anonym. Ihre Daten werden nur an den Formularinhaber gesendet.",
+    progressText:(n,t)=>`${n} / ${t} beantwortet`,
+    successTitle:"Vielen Dank!",
+    successSub:"Ihre Antwort wurde aufgezeichnet. Sie können diese Seite schließen.",
+    questions:{
+      q1:{label:"1. Welchen Lernstil bevorzugen Sie?",type:"checkbox",opts:["Visuell (sehen und lesen)","Auditiv (zuhören)","Kinästhetisch (tun und üben)","Lesen / Schreiben"]},
+      q2:{label:"2. Welche Art von Lernaktivitäten funktioniert am besten für Sie?",type:"checkbox",opts:["Gruppendiskussionen","Praktische Aktivitäten (durch Tun lernen)","Erklärende Sitzungen (jemand erklärt das Thema)","Online-Videos","Lesematerial oder Handbücher","Simulationen oder interaktive Übungen","Sonstiges"]},
+      q3:{label:"3. Ich lerne lieber…",type:"radio",opts:["Alleine","In einer Gruppe"]},
+      q4:{label:"4. Wie oft nutzen Sie digitale Ressourcen (Apps oder Webseiten) zum Lernen?",type:"radio",opts:["Täglich","Wöchentlich","Gelegentlich","Selten"]},
+      q5:{label:"5. Beschreiben Sie, wie eine ideale Lernumgebung für Sie aussehen würde.",type:"text"},
+      q6:{label:"6. Wie gehen Sie mit herausfordernden oder schwierigen Aufgaben um?",type:"checkbox",opts:["Ich teile sie in kleinere Schritte auf","Ich bitte um Hilfe oder Anleitung","Ich mache kleine Pausen, um Frustration zu vermeiden","Ich suche nach mehr Informationen oder Unterstützungsmaterial"]},
+      q7:{label:"7. Welche Art von Prüfungen hilft Ihnen zu messen, was Sie gelernt haben?",type:"checkbox",opts:["Quiz","Tests","Projekte","Präsentationen","Aufsätze oder schriftliche Texte"]},
+      q8:{label:"8. Welche Hindernisse begegnen Ihnen beim Lernen?",type:"checkbox",opts:["Mangelnde Motivation","Aufschieben","Konzentrationsschwierigkeiten","Überwältigt fühlen","Zeitdruck"]},
+      q9:{label:"9. Möchten Sie noch etwas über Ihren Lernstil mitteilen?",type:"text"},
+      q10:{label:"10. Sind Sie bereit, während der Arbeitszeit Kurse zu belegen, wenn alle Werkzeuge verfügbar sind?",type:"radio",opts:["Ja","Nein"]},
+      q11:{label:"11. Sind Sie bereit, außerhalb Ihrer normalen Arbeitszeit Kurse zu belegen (Pausen, nach der Arbeit)?",type:"radio",opts:["Ja","Nein"]},
+      q12:{label:"12. Wussten Sie, dass es bei Diebold Nixdorf bereits Kurse und Schulungen gibt?",type:"radio",opts:["Ja","Nein"]},
+      q13:{label:"13. Wären Sie bereit, andere Bereiche/Abteilungen außerhalb Ihrer aktuellen Rolle zu erlernen?",type:"rating"},
+      q14:{label:"14. Nutzen Sie KI außerhalb der Arbeit (z.B. Copilot, ChatGPT)?",type:"radio",opts:["Ja","Nein"]},
+      q15:{label:"15. Sind Sie daran interessiert, mehr über KI bei Diebold Nixdorf zu erfahren?",type:"radio",opts:["Ja","Nein"]},
+      q16:{label:"16. Haben Sie Ideen, wie KI Ihre Arbeit heute erleichtern könnte?",type:"text"},
+      q17:{label:"17. Gibt es Informationen über Diebold Nixdorf, die wir häufiger teilen sollten?",type:"radio",opts:["Ja","Nein"]},
+      q18:{label:"18. Wie einfach war es, diese Umfrage auszufüllen?",type:"hearts"},
+      q19:{label:"19. War die Länge dieser Umfrage angemessen?",type:"radio",opts:["Ja","Nein"]},
+      q20:{label:"20. OPTIONAL – Bitte geben Sie Ihren Namen an.",type:"input"},
+    }
+  },
+
+  es:{
+    langName:"🇲🇽 Español",
+    detectedChip:"Detectado automáticamente",
+    topLangLabel:"Idioma",
+    localeStrip:(l,tz)=>`Región detectada: ${l} · Zona horaria: ${tz}`,
+    hdrTag:"ENCUESTA ANÓNIMA",
+    hdrTitle:"Encuesta de Aprendizaje y Comunicación",
+    hdrDesc:"Tu experiencia es importante. Queremos entender cómo prefieres aprender y cómo recibes la información en tu trabajo, para hacer los entrenamientos y la comunicación más claros, prácticos y fáciles de usar en tus actividades diarias en Diebold Nixdorf.",
+    hdrNote:"★ Esta encuesta es ANÓNIMA y VOLUNTARIA.",
+    reqNote:"* Campo obligatorio",
+    sec1title:"Preferencias de Aprendizaje",
+    sec1sub:"Los círculos significan que solo puedes escoger una respuesta – Los cuadros significan que puedes escoger varias respuestas",
+    sec2title:"Disponibilidad de Capacitación",
+    sec3title:"IA y Comunicación",
+    sec4title:"Retroalimentación de la Encuesta",
+    sec4sub:"Por favor proporciona retroalimentación sobre esta encuesta",
+    q13hint:"Califica del 1 (poco dispuesto) al 5 (muy dispuesto)",
+    q20note:"Puedes imprimir una copia de tus respuestas después de enviar.",
+    submitLabel:"Enviar encuesta",
+    formNote:"Esta encuesta es anónima. Tus datos serán enviados únicamente al propietario del formulario.",
+    progressText:(n,t)=>`${n} / ${t} respondidas`,
+    successTitle:"¡Gracias!",
+    successSub:"Tu respuesta ha sido registrada. Puedes cerrar esta página.",
+    questions:{
+      q1:{label:"1. ¿Qué estilo de aprendizaje prefieres?",type:"checkbox",opts:["Visual (ver y leer)","Auditivo (escuchar)","Kinestésico (hacer y practicar)","Lectura/Escritura"]},
+      q2:{label:"2. ¿Qué tipo o tipos de actividades de aprendizaje te funcionan mejor?",type:"checkbox",opts:["Pláticas o discusiones en grupo","Actividades prácticas (Aprender haciendo)","Sesiones explicativas (alguien explicando el tema)","Videos en línea","Leer material o manuales","Simulaciones o ejercicios interactivos","Otro"]},
+      q3:{label:"3. Prefiero aprender…",type:"radio",opts:["Sol@","En Grupo"]},
+      q4:{label:"4. ¿Con qué frecuencia usas recursos digitales (como apps o páginas web) para aprender?",type:"radio",opts:["Diario","Semanal","Ocasionalmente","Rara vez"]},
+      q5:{label:"5. Describe cómo sería para ti un ambiente ideal para aprender.",type:"text"},
+      q6:{label:"6. ¿Cómo manejas tareas desafiantes o difíciles?",type:"checkbox",opts:["Las divido en pasos más pequeños","Pido ayuda o indicaciones","Tomo pequeños descansos para evitar frustrarme","Busco más información o materiales de apoyo"]},
+      q7:{label:"7. ¿Qué tipo de evaluaciones te ayudan más a medir lo que aprendiste?",type:"checkbox",opts:["Cuestionarios","Pruebas","Proyectos","Presentaciones","Redacción o texto escrito"]},
+      q8:{label:"8. ¿Qué obstáculos enfrentas al aprender?",type:"checkbox",opts:["Falta de motivación","Procrastinación","Dificultad para concentrarme","Sentirme abrumad@","Falta de tiempo"]},
+      q9:{label:"9. ¿Hay algo más que quieras compartir sobre tu estilo de aprendizaje?",type:"text"},
+      q10:{label:"10. ¿Estás dispuest@ a tomar clases, cursos o capacitación adicional durante horas de trabajo si todas las herramientas están disponibles?",type:"radio",opts:["Sí","No"]},
+      q11:{label:"11. ¿Estás dispuest@ a tomar clases o cursos fuera de tu horario normal de trabajo (descansos, después del trabajo) si se te ofrecieran?",type:"radio",opts:["Sí","No"]},
+      q12:{label:"12. ¿Sabías que ya existen cursos y capacitaciones disponibles en Diebold Nixdorf?",type:"radio",opts:["Sí","No"]},
+      q13:{label:"13. ¿Estarías dispuest@ a aprender sobre otras áreas/departamentos fuera de tu rol actual?",type:"rating"},
+      q14:{label:"14. ¿Usas IA fuera del trabajo hoy (ej. Copilot, ChatGPT)?",type:"radio",opts:["Sí","No"]},
+      q15:{label:"15. ¿Te interesa aprender sobre IA en Diebold Nixdorf?",type:"radio",opts:["Sí","No"]},
+      q16:{label:"16. ¿Tienes alguna idea de cómo la IA podría facilitar tu trabajo hoy?",type:"text"},
+      q17:{label:"17. ¿Hay información que SÍ compartimos actualmente sobre Diebold Nixdorf que te gustaría que compartiéramos con más frecuencia?",type:"radio",opts:["Sí","No"]},
+      q18:{label:"18. ¿Qué tan fácil fue completar esta encuesta?",type:"hearts"},
+      q19:{label:"19. ¿Fue apropiada la extensión de esta encuesta?",type:"radio",opts:["Sí","No"]},
+      q20:{label:"20. OPCIONAL – Por favor proporciona tu nombre.",type:"input"},
+    }
+  },
+
+  pt:{
+    langName:"🇧🇷 Português",
+    detectedChip:"Detectado automaticamente",
+    topLangLabel:"Idioma",
+    localeStrip:(l,tz)=>`Região detectada: ${l} · Fuso horário: ${tz}`,
+    hdrTag:"PESQUISA ANÔNIMA",
+    hdrTitle:"Pesquisa de Aprendizagem e Comunicação",
+    hdrDesc:"Sua experiência é importante. Queremos entender como você prefere aprender e receber informações no trabalho, para tornar os treinamentos e a comunicação mais claros, práticos e fáceis de usar nas suas atividades diárias na Diebold Nixdorf.",
+    hdrNote:"★ Esta pesquisa é ANÔNIMA e VOLUNTÁRIA.",
+    reqNote:"* Campo obrigatório",
+    sec1title:"Preferências de Aprendizagem",
+    sec1sub:"Círculos = uma resposta · Quadrados = várias respostas",
+    sec2title:"Disponibilidade de Treinamento",
+    sec3title:"IA & Comunicação",
+    sec4title:"Feedback da Pesquisa",
+    sec4sub:"Por favor, forneça feedback sobre esta pesquisa",
+    q13hint:"Avalie de 1 (não disposto) a 5 (muito disposto)",
+    q20note:"Você pode imprimir uma cópia das suas respostas após enviar.",
+    submitLabel:"Enviar pesquisa",
+    formNote:"Esta pesquisa é anônima. Seus dados serão enviados apenas ao proprietário do formulário.",
+    progressText:(n,t)=>`${n} / ${t} respondidas`,
+    successTitle:"Obrigado!",
+    successSub:"Sua resposta foi registrada. Você pode fechar esta página.",
+    questions:{
+      q1:{label:"1. Qual estilo de aprendizagem você prefere?",type:"checkbox",opts:["Visual (ver e ler)","Auditivo (escutar)","Cinestésico (fazer e praticar)","Leitura/Escrita"]},
+      q2:{label:"2. Que tipo(s) de atividades de aprendizagem funcionam melhor para você?",type:"checkbox",opts:["Discussões ou conversas em grupo","Atividades práticas (aprender fazendo)","Sessões explicativas (alguém explicando o tema)","Vídeos online","Leitura de material ou manuais","Simulações ou exercícios interativos","Outro"]},
+      q3:{label:"3. Prefiro aprender…",type:"radio",opts:["Sozinho(a)","Em grupo"]},
+      q4:{label:"4. Com que frequência você usa recursos digitais (apps ou sites) para aprender?",type:"radio",opts:["Diariamente","Semanalmente","Ocasionalmente","Raramente"]},
+      q5:{label:"5. Descreva como seria para você um ambiente ideal de aprendizagem.",type:"text"},
+      q6:{label:"6. Como você lida com tarefas desafiadoras ou difíceis?",type:"checkbox",opts:["Divido em etapas menores","Peço ajuda ou orientação","Faço pequenas pausas para evitar frustração","Busco mais informações ou materiais de apoio"]},
+      q7:{label:"7. Que tipo de avaliações ajudam você a medir o que aprendeu?",type:"checkbox",opts:["Questionários","Testes","Projetos","Apresentações","Redação ou texto escrito"]},
+      q8:{label:"8. Quais obstáculos você enfrenta ao aprender?",type:"checkbox",opts:["Falta de motivação","Procrastinação","Dificuldade de concentração","Sentir-se sobrecarregado(a)","Falta de tempo"]},
+      q9:{label:"9. Há algo mais que você gostaria de compartilhar sobre seu estilo de aprendizagem?",type:"text"},
+      q10:{label:"10. Você está disposto(a) a fazer cursos ou treinamentos durante o horário de trabalho, se as ferramentas estiverem disponíveis?",type:"radio",opts:["Sim","Não"]},
+      q11:{label:"11. Você está disposto(a) a fazer cursos fora do horário normal de trabalho (intervalos, após o trabalho) se disponibilizados?",type:"radio",opts:["Sim","Não"]},
+      q12:{label:"12. Você sabia que já existem cursos e treinamentos disponíveis na Diebold Nixdorf?",type:"radio",opts:["Sim","Não"]},
+      q13:{label:"13. Você estaria disposto(a) a aprender sobre outras áreas/departamentos fora da sua função atual?",type:"rating"},
+      q14:{label:"14. Você usa IA fora do trabalho hoje (ex. Copilot, ChatGPT)?",type:"radio",opts:["Sim","Não"]},
+      q15:{label:"15. Você tem interesse em aprender sobre IA na Diebold Nixdorf?",type:"radio",opts:["Sim","Não"]},
+      q16:{label:"16. Você tem alguma ideia de como a IA poderia facilitar seu trabalho hoje?",type:"text"},
+      q17:{label:"17. Há informações que JÁ compartilhamos sobre a Diebold Nixdorf que você gostaria que compartilhássemos com mais frequência?",type:"radio",opts:["Sim","Não"]},
+      q18:{label:"18. Quão fácil foi completar esta pesquisa?",type:"hearts"},
+      q19:{label:"19. O tamanho desta pesquisa foi adequado?",type:"radio",opts:["Sim","Não"]},
+      q20:{label:"20. OPCIONAL – Por favor, informe seu nome.",type:"input"},
+    }
+  }
+};
+
+// ═══════════════════════════════════════════════════════
+// REGION → LANGUAGE
+// ═══════════════════════════════════════════════════════
+const regionMap={
+  US:'en',CA:'en',GB:'en',AU:'en',NZ:'en',IE:'en',ZA:'en',
+  MX:'es',ES:'es',AR:'es',CO:'es',CL:'es',PE:'es',VE:'es',
+  BO:'es',EC:'es',PY:'es',UY:'es',GT:'es',HN:'es',SV:'es',
+  NI:'es',CR:'es',PA:'es',DO:'es',CU:'es',PR:'es',
+  BR:'pt',PT:'pt',AO:'pt',MZ:'pt',
+  DE:'de',AT:'de',CH:'de',LI:'de',LU:'de',
+  IN:'en',
+};
+const tzMap={
+  'America/Mexico_City':'es','America/Bogota':'es','America/Santiago':'es',
+  'America/Lima':'es','America/Argentina/Buenos_Aires':'es',
+  'America/Sao_Paulo':'pt','America/Manaus':'pt','America/Fortaleza':'pt',
+  'Europe/Berlin':'de','Europe/Vienna':'de','Europe/Zurich':'de',
+};
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let currentLang='en';
+const answers={};       // qN → value or Set
+let heartVal=0;
+let ratingVal=0;
+const TOTAL=20;
+
+// ═══════════════════════════════════════════════════════
+// DETECT
+// ═══════════════════════════════════════════════════════
+function detectLang(){
+  const nav=navigator.language||'en-US';
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const parts=nav.split('-');
+  const region=parts.length>1?parts[parts.length-1].toUpperCase():null;
+  if(region&&regionMap[region]) return{lang:regionMap[region],nav,tz};
+  if(tzMap[tz]) return{lang:tzMap[tz],nav,tz};
+  const prefix=parts[0].toLowerCase();
+  if(T[prefix]) return{lang:prefix,nav,tz};
+  return{lang:'en',nav,tz};
+}
+
+// ═══════════════════════════════════════════════════════
+// BUILD DROPDOWN
+// ═══════════════════════════════════════════════════════
+function buildDropdown(activeLang){
+  const sel=document.getElementById('langSelect');
+  sel.innerHTML='';
+  Object.entries(T).forEach(([code,t])=>{
+    const o=document.createElement('option');
+    o.value=code; o.textContent=t.langName;
+    if(code===activeLang) o.selected=true;
+    sel.appendChild(o);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// RENDER QUESTIONS
+// ═══════════════════════════════════════════════════════
+function renderOptions(containerId,qKey,type,opts){
+  const el=document.getElementById(containerId);
+  if(!el)return;
+  if(type==='radio'||type==='checkbox'){
+    el.innerHTML='';
+    const isCheckbox=type==='checkbox';
+    const saved=answers[qKey]||(isCheckbox?new Set():null);
+    opts.forEach((opt,i)=>{
+      const div=document.createElement('label');
+      div.className='opt'+(
+        isCheckbox?(saved&&saved.has(i)?' selected':''):(saved===i?' selected':'')
+      );
+      div.innerHTML=`<div class="opt-icon${isCheckbox?' square':''}"></div>
+        <span>${opt}</span>`;
+      div.addEventListener('click',(e)=>{
+        e.preventDefault();
+        e.stopPropagation();
+        if(isCheckbox){
+          if(!answers[qKey]) answers[qKey]=new Set();
+          if(answers[qKey].has(i)) answers[qKey].delete(i);
+          else answers[qKey].add(i);
+          div.classList.toggle('selected',answers[qKey].has(i));
+        } else {
+          answers[qKey]=i;
+          el.querySelectorAll('.opt').forEach(d=>d.classList.remove('selected'));
+          div.classList.add('selected');
+        }
+        updateProgress();
+      },false);
+      el.appendChild(div);
+    });
+  } else if(type==='rating'){
+    const row=document.getElementById(containerId);
+    row.innerHTML='';
+    for(let v=1;v<=5;v++){
+      const btn=document.createElement('button');
+      btn.className='rate-btn'+(ratingVal>=v?' active':'');
+      btn.textContent=v;
+      btn.onclick=()=>{
+        ratingVal=v; answers['q13']=v;
+        row.querySelectorAll('.rate-btn').forEach((b,idx)=>b.classList.toggle('active',idx<v));
+        updateProgress();
+      };
+      row.appendChild(btn);
+    }
+  }
+}
+
+function renderTextFields(lang){
+  ['q5','q9','q16'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.oninput=()=>{answers[id]=el.value.trim();updateProgress();};}
+  });
+  const q20=document.getElementById('q20');
+  if(q20) q20.oninput=()=>{answers['q20']=q20.value.trim();};
+}
+
+// ═══════════════════════════════════════════════════════
+// APPLY TRANSLATIONS
+// ═══════════════════════════════════════════════════════
+function applyLang(lang){
+  currentLang=lang;
+  const t=T[lang];
+
+  // static text
+  const setText=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const setHTML=(id,v)=>{const e=document.getElementById(id);if(e)e.innerHTML=v;};
+
+  setText('hdrTag',t.hdrTag);
+  setText('hdrTitle',t.hdrTitle);
+  setText('hdrDesc',t.hdrDesc);
+  setText('hdrNote',t.hdrNote);
+  setText('reqNote',t.reqNote);
+  setText('sec1title',t.sec1title);
+  setText('sec1sub',t.sec1sub);
+  setText('sec2title',t.sec2title);
+  setText('sec3title',t.sec3title);
+  setText('sec4title',t.sec4title);
+  setText('sec4sub',t.sec4sub);
+  setText('q13hint',t.q13hint);
+  setText('q20note',t.q20note);
+  setText('submitLabel',t.submitLabel);
+  setText('formNote',t.formNote);
+  setText('topLangLabel',t.topLangLabel);
+  setText('detectedChip',t.detectedChip);
+
+  // question labels
+  const qKeys=Object.keys(t.questions);
+  qKeys.forEach(qk=>{
+    const q=t.questions[qk];
+    const lbl=document.getElementById(qk+'lbl');
+    if(lbl) lbl.innerHTML=q.label+(q.type!=='text'&&q.type!=='input'&&q.type!=='hearts'?'<span class="req">*</span>':'')+(qk==='q13'?`<span class="q-hint" id="q13hint">${t.q13hint}</span>`:'');
+
+    if(q.type==='radio'||q.type==='checkbox')
+      renderOptions(qk,qk,q.type,q.opts);
+    else if(q.type==='rating')
+      renderOptions(qk,qk,'rating',[]);
+  });
+
+  renderTextFields(lang);
+  updateProgress();
+}
+
+// ═══════════════════════════════════════════════════════
+// STARS
+// ═══════════════════════════════════════════════════════
+function selectStar(v){
+  heartVal=v; answers['q18']=v;
+  document.querySelectorAll('.heart-btn').forEach((b,i)=>{
+    b.classList.toggle('active',i<v);
+    b.textContent=i<v?'★':'☆';
+  });
+  updateProgress();
+}
+
+// ═══════════════════════════════════════════════════════
+// PROGRESS
+// ═══════════════════════════════════════════════════════
+function updateProgress(){
+  const required=['q1','q2','q3','q4','q6','q7','q8','q10','q11','q12','q13','q14','q15','q17','q18','q19'];
+  let done=0;
+  required.forEach(k=>{
+    const v=answers[k];
+    if(v instanceof Set && v.size>0) done++;
+    else if(typeof v==='number') done++;
+  });
+  // text fields (optional but count if filled)
+  ['q5','q9','q16'].forEach(k=>{if(answers[k]&&answers[k].trim()) done++;});
+
+  const pct=Math.round(done/TOTAL*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  const t=T[currentLang];
+  document.getElementById('progressText').textContent=t.progressText(done,TOTAL);
+}
+
+// ═══════════════════════════════════════════════════════
+// SWITCH LANG
+// ═══════════════════════════════════════════════════════
+function switchLang(code){
+  applyLang(code);
+  document.getElementById('langSelect').value=code;
+}
+
+// ═══════════════════════════════════════════════════════
+// USER FINGERPRINTING
+// ═══════════════════════════════════════════════════════
+async function generateUserFingerprint(){
+  // Collect device/browser information for fingerprinting
+  const fingerprint={
+    ua:navigator.userAgent,
+    lang:navigator.language,
+    tz:Intl.DateTimeFormat().resolvedOptions().timeZone,
+    screen:[window.screen.width,window.screen.height,window.devicePixelRatio].join('|'),
+    cores:navigator.hardwareConcurrency||0,
+    memory:navigator.deviceMemory||0,
+    canvas:getCanvasFingerprint(),
+  };
+  
+  // Create a hash of the fingerprint for uniqueness
+  const fpString=Object.values(fingerprint).join('::');
+  const encoder=new TextEncoder();
+  const data=encoder.encode(fpString);
+  const hashBuffer=await crypto.subtle.digest('SHA-256',data);
+  const hashArray=Array.from(new Uint8Array(hashBuffer));
+  const hashHex=hashArray.map(b=>b.toString(16).padStart(2,'0')).join('');
+  
+  return hashHex;
+}
+
+function getCanvasFingerprint(){
+  try{
+    const canvas=document.createElement('canvas');
+    canvas.width=280;
+    canvas.height=60;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#f60';
+    ctx.fillRect(125,1,62,20);
+    ctx.fillStyle='#069';
+    ctx.font='11.5px "Courier New"';
+    ctx.fillText('Canvas fingerprinting',2,15);
+    return canvas.toDataURL().substring(0,50);
+  }catch(e){
+    return 'canvas-unsupported';
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// SUBMIT
+// ═══════════════════════════════════════════════════════
+async function submitForm(){
+  const t=T[currentLang];
+  // check required fields
+  const required=[ 'q1','q2','q3','q4','q6','q7','q8', 'q10','q11','q12','q13','q14','q15','q17','q18','q19' ];
+  const missing=[];
+  const questionLabels=t.questions;
+  
+  for(const k of required){
+    const v=answers[k];
+    if(v===undefined||v===null||(v instanceof Set && v.size===0)){
+      const label=questionLabels[k]?.label||k;
+      missing.push(label);
+    }
+  }
+  
+  if(missing.length>0){
+    // Show validation modal
+    const modal=document.getElementById('validationModal');
+    const list=document.getElementById('missingFieldsList');
+    list.innerHTML=missing.map(m=>`<li>${m}</li>`).join('');
+    modal.classList.add('show');
+    return;
+  }
+
+  const btn=document.getElementById('submitBtn');
+  const originalText=btn.innerHTML;
+  btn.disabled=true;
+  btn.innerHTML='<span id="submitLabel">Submitting...</span>';
+
+  try{
+    // Convert multi-select Sets to arrays of actual option values
+    function convertAnsToJSON(ans){
+      const result={};
+      const qData=T[currentLang].questions;
+      
+      for(const[qk,v]of Object.entries(ans)){
+        if(v instanceof Set){
+          // Multi-select (checkbox): convert indices to option values
+          result[qk]=Array.from(v).sort((a,b)=>a-b).map(idx=>qData[qk].opts[idx]);
+        }else if(typeof v==='number' && qData[qk] && qData[qk].type==='radio'){
+          // Single select (radio): convert index to option value
+          result[qk]=qData[qk].opts[v];
+        }else if(typeof v==='number' && qData[qk] && qData[qk].type==='rating'){
+          // Rating (1-5): keep as number
+          result[qk]=v;
+        }else if(typeof v==='number' && qk==='q18'){
+          // Hearts (q18): keep as number
+          result[qk]=v;
+        }else{
+          // Text or other types
+          result[qk]=v;
+        }
+      }
+      return result;
+    }
+
+    // Generate user fingerprint
+    const userSignature=await generateUserFingerprint();
+    const payload={
+      ...convertAnsToJSON(answers),
+      user_signature:userSignature,
+      user_agent:navigator.userAgent
+    };
+
+    console.log('Submitting payload:', JSON.stringify(payload, null, 2));
+
+    // POST to backend
+    const response=await fetch('/submit-survey',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+
+    if(response.status===429){
+      throw new Error('Rate limit exceeded. You can submit a maximum of 5 surveys per hour. Please try again later.');
+    }
+
+    if(response.status===409){
+      throw new Error('Duplicate submission detected. You can only submit once every 24 hours.');
+    }
+
+    if(response.status===400){
+      const err=await response.json();
+      throw new Error(err.detail||'Invalid submission. Please check your answers.');
+    }
+
+    if(response.status===422){
+      const err=await response.json();
+      console.log('422 Validation error response:', err);
+      // Handle Pydantic validation errors
+      if(err.detail && Array.isArray(err.detail)){
+        const errors=err.detail.map(e=>e.msg || e.detail || JSON.stringify(e)).join(', ');
+        throw new Error(`Validation error: ${errors}`);
+      }
+      throw new Error(err.detail||'Invalid data format. Please check your answers.');
+    }
+
+    if(!response.ok){
+      const err=await response.json();
+      console.log('Error response:', err);
+      // Check if detail is an array (Pydantic errors) or string
+      if(typeof err.detail === 'object'){
+        const errorText = JSON.stringify(err.detail);
+        throw new Error(errorText);
+      }
+      throw new Error(err.detail||'Server error. Please try again.');
+    }
+
+    const result=await response.json();
+
+    // Show success with details
+    document.querySelector('.survey-card').querySelectorAll('.section-block,.section-divider,.progress-wrap,.required-note,.form-footer').forEach(e=>e.style.display='none');
+    document.querySelector('.survey-header-card').style.display='none';
+    document.querySelector('.locale-strip').style.display='none';
+
+    const sv=document.getElementById('successView');
+    sv.style.display='block';
+    document.getElementById('successTitle').textContent=t.successTitle;
+    document.getElementById('successSub').textContent=t.successSub;
+    document.getElementById('responseId').textContent=`#${result.response_id}`;
+    document.getElementById('answersSaved').textContent=result.answers_saved;
+
+  }catch(err){
+    console.error('Submit error:',err);
+    btn.disabled=false;
+    btn.innerHTML=originalText;
+    
+    // Extract error message properly
+    let errorMessage = 'An error occurred. Please try again.';
+    if(err instanceof Error){
+      errorMessage = err.message;
+    } else if(typeof err === 'string'){
+      errorMessage = err;
+    } else if(typeof err === 'object'){
+      errorMessage = JSON.stringify(err);
+    }
+    
+    // Show error modal
+    const errorModal=document.getElementById('errorModal');
+    document.getElementById('errorTitle').textContent='Submission Error';
+    document.getElementById('errorMessage').textContent=errorMessage;
+    errorModal.classList.add('show');
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded',()=>{
+  const{lang,nav,tz}=detectLang();
+  const t=T[lang];
+
+  document.getElementById('localeStrip').textContent=t.localeStrip(nav,tz);
+  document.getElementById('detectedChip').textContent=t.detectedChip;
+
+  buildDropdown(lang);
+  applyLang(lang);
+});
+</script>
+</body>
+</html>
